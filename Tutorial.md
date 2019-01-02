@@ -84,3 +84,49 @@ std::thread t2 {[&] {
 t1.join();
 t2.join();
 ```
+
+### ipc::channel
+
+```c++
+// thread producer
+std::thread t1 {[&] {
+    ipc::channel cc { "my-ipc-channel" };
+    for (std::size_t i = 0; i < datas.size(); ++i) {
+        // try sending data
+        while (!cc.send(datas[i])) {
+            // waiting for connection
+            cc.wait_for_recv(1);
+        }
+        // recv ack
+        auto dd = cc.recv();
+        auto str = static_cast<char*>(dd.data());
+        if (str == nullptr) {
+            std::printf("ack: error!\n");
+        }
+        else {
+            std::printf("ack: %c\n", str[0]);
+        }
+    }
+    // quit
+    cc.send(ipc::buff_t('\0'));
+}};
+
+// thread consumer
+std::thread t2 {[&] {
+    ipc::channel cc { "my-ipc-channel" };
+    while (1) {
+        auto dd = cc.recv();
+        auto str = static_cast<char*>(dd.data());
+        if (str == nullptr || str[0] == '\0') return;
+        std::printf("recv: %s\n", str);
+        // try sending ack
+        while (!cc.send(ipc::buff_t('a'))) {
+            // waiting for connection
+            cc.wait_for_recv(1);
+        }
+    }
+}};
+
+t1.join();
+t2.join();
+```
