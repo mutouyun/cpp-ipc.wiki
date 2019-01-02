@@ -12,9 +12,7 @@ void* acquire(char const * name, std::size_t size);
  | ------ | ------ |
  | `name` | 字符串，指定请求共享内存的名称 |
  | `size` | 正整数，指定请求共享内存的大小 |
-
- | 返回值 | |
- | ------ | ------ |
+ | **返回值** | |
  | 成功 | 现有的，或成功创建的共享内存地址 |
  | 失败 | `nullptr` |
 
@@ -30,7 +28,7 @@ void release(void* mem, std::size_t size);
  | `mem` | 通过`acquire`获得的指针 |
  | `size` | 正整数，指定调用`acquire`时请求的共享内存的大小（Windows下此参数可省略） |
 
-### ipc::shm::handle
+### ipc::shm::handle <div id="ipc::shm::handle"/>
 ```c++
 class handle {
 public:
