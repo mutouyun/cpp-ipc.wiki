@@ -2,4 +2,4 @@
 [Tutorial](Tutorial)  
  
 **namespaces**
-* [`ipc::shm`](namespace-ipc::shm)
+* [`ipc::shm`](https://github.com/mutouyun/cpp-ipc/wiki/namespace-ipc::shm)
