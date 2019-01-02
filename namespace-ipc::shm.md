@@ -28,5 +28,5 @@ void release(void* mem, std::size_t size);
  | `mem` | 通过`acquire`获得的指针 |
  | `size` | 正整数，指定调用`acquire`时请求的共享内存的大小（Windows下此参数可省略） |
 
-### [ipc::shm::handle](/mutouyun/cpp-ipc/wiki/ipc::shm::handle/)
+### [ipc::shm::handle](/mutouyun/cpp-ipc/wiki/ipc::shm::handle)
 共享内存对象，自动管理共享内存的生存周期，并提供基本操作的封装。
