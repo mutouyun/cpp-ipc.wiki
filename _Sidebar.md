@@ -1,2 +1,2 @@
-[Home](Home)
+[Home](Home)  
 [Tutorial](Tutorial)
