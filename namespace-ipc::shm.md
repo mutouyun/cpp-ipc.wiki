@@ -63,7 +63,6 @@ void release(id_t id);
  | 参数 | |
  | ------ | ------ |
  | `id` | `id_t`，指定共享内存操作id |
- | **注意：** | 若操作的`id`并未通过`get_mem`获取过内存地址，`release`将直接返回 |
 
 ### ipc::shm::release
 ```c++
