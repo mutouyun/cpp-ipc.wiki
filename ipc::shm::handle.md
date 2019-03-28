@@ -1,9 +1,9 @@
 共享内存对象，自动管理共享内存的生存周期，并提供基本操作的封装。
 ```c++
-class handle {
+class IPC_EXPORT handle {
 public:
     handle();
-    handle(char const * name, std::size_t size);
+    handle(char const * name, std::size_t size, unsigned mode = create | open);
     handle(handle&& rhs);
 
     ~handle();
@@ -15,14 +15,11 @@ public:
     std::size_t  size () const;
     char const * name () const;
 
-    bool acquire(char const * name, std::size_t size);
+    bool acquire(char const * name, std::size_t size, unsigned mode = create | open);
     void release();
 
     void* get() const;
-
-private:
-    class handle_;
-    handle_* p_;
+    id_t dismiss();
 };
 ```
 
@@ -38,3 +35,4 @@ private:
  | `acquire` | 申请一块共享内存 |
  | `release` | 释放申请的共享内存 |
  | `get` | 获取`handle`引用的共享内存指针 |
+ | `dismiss` | 释放对共享内存id的管控 |
