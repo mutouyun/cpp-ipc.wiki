@@ -19,7 +19,9 @@ public:
     void release();
 
     void* get() const;
-    id_t dismiss();
+
+    void attach(id_t);
+    id_t detach();
 };
 ```
 
@@ -35,4 +37,5 @@ public:
  | `acquire` | 申请一块共享内存 |
  | `release` | 释放申请的共享内存 |
  | `get` | 获取`handle`引用的共享内存指针 |
- | `dismiss` | 释放对共享内存id的管控 |
+ | `attach` | 关联并托管一个共享内存id |
+ | `detach` | 释放对共享内存id的管控 |
