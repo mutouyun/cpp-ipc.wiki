@@ -1,6 +1,8 @@
 Welcome to the cpp-ipc wiki!  
  
-C++ IPC Library (cpp-ipc) is a high-performance inter-process communication library using shared memory on Linux/Windows.
+[Tutorial](Tutorial)
+ 
+C++ IPC Library (cpp-ipc) is a high-performance inter-process communication library using shared memory on Linux/Windows.  
 使用共享内存的跨平台（Linux/Windows，x86/x64/ARM）高性能IPC通讯库。
  
  * 推荐支持C++17的编译器（msvc-2017/gcc-7/clang-4）
@@ -10,5 +12,3 @@ C++ IPC Library (cpp-ipc) is a high-performance inter-process communication libr
  * `ipc::route`支持单写多读，`ipc::channel`支持多写多读
  * 默认采用广播模式收发数据，支持用户任意选择读写方案
  * 不会长时间忙等（重试一定次数后会使用信号量进行等待），支持超时
-
-[Tutorial](Tutorial)
