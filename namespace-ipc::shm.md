@@ -64,7 +64,7 @@ void release(id_t id);
  | ------ | ------ |
  | `id` | `id_t`，指定共享内存操作id |
 
-### ipc::shm::release
+### ipc::shm::remove
 ```c++
 void remove(char const * name);
 ```
