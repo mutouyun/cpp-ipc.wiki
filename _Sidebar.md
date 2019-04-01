@@ -29,5 +29,4 @@
 * `rw_lock.h`
 * `shm.h`
 * `tls_pointer.h`
-* `ipc::tls::pointer`
 * `waiter.h`
