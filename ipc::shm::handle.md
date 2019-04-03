@@ -27,7 +27,7 @@ public:
 
  | 成员 | |
  | ------ | ------ |
- | `handle` | 构造函数 |
+ | [`handle`](#handle) | 构造函数 |
  | `~handle` | 析构函数 |
  | `swap` | 交换两个`handle`的内容 |
  | `operator=` | 赋值操作 |
@@ -42,7 +42,18 @@ public:
 
 ### handle
 ```c++
-handle();
-handle(char const * name, std::size_t size, unsigned mode = create | open);
-handle(handle&& rhs);
+/*A*/ handle();
+/*B*/ handle(char const * name, std::size_t size, unsigned mode = create | open);
+/*C*/ handle(handle&& rhs);
 ```
+构造函数。  
+ * A. 默认构造函数，创建一个空handle，不托管任何内存
+ * B. 赋值构造函数，通过参数在构造时自动申请共享内存
+ * C. 移动构造函数，获得参数持有的共享内存的所有权
+
+ | 参数 | |
+ | ------ | ------ |
+ | `name` | 字符串，指定请求共享内存的名称 |
+ | `size` | 正整数，指定请求共享内存的大小 |
+ | `mode` | 枚举值，参考：[ipc::shm mode enum](/mutouyun/cpp-ipc/wiki/namespace-ipc::shm#ipcshm-mode-enum) |
+ | `rhs` | `handle&&`，另一个handle对象的右值引用 |
