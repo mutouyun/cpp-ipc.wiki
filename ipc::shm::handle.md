@@ -75,3 +75,8 @@ void swap(handle& rhs);
  | 参数 | |
  | ------ | ------ |
  | `rhs` | `handle&&`，另一个handle对象的右值引用 |
+
+### operator=
+```c++
+handle& operator=(handle rhs);
+```
