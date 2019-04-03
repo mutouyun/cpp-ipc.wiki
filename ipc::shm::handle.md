@@ -57,3 +57,10 @@ public:
  | `size` | 正整数，指定请求共享内存的大小 |
  | `mode` | 枚举值，参考：[ipc::shm mode enum](/mutouyun/cpp-ipc/wiki/namespace-ipc::shm#ipcshm-mode-enum)，[ipc::shm::acquire](/mutouyun/cpp-ipc/wiki/namespace-ipc::shm#ipcshmacquire) |
  | `rhs` | `handle&&`，另一个handle对象的右值引用 |
+
+### ~handle
+```c++
+~handle();
+```
+
+析构函数。
