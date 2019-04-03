@@ -29,14 +29,14 @@ public:
  | ------ | ------ |
  | [`handle`](#handle) | 构造函数 |
  | [`~handle`](#handle-1) | 析构函数 |
- | `swap` | 交换两个`handle`的内容 |
+ | [`swap`](#swap) | 交换两个handle的内容 |
  | `operator=` | 赋值操作 |
- | `valid` | `handle`有效性判断 |
- | `size` | 获取`handle`引用的共享内存的大小 |
- | `name` | 获取`handle`引用的共享内存的名称 |
+ | `valid` | handle有效性判断 |
+ | `size` | 获取handle持有的共享内存的大小 |
+ | `name` | 获取handle持有的共享内存的名称 |
  | `acquire` | 申请一块共享内存 |
  | `release` | 释放申请的共享内存 |
- | `get` | 获取`handle`引用的共享内存指针 |
+ | `get` | 获取`handle`持有的共享内存指针 |
  | `attach` | 关联并托管一个共享内存id |
  | `detach` | 释放对共享内存id的管控 |
 
@@ -64,3 +64,14 @@ public:
 ```
 
 析构函数。在handle对象析构时，将自动回收其托管的共享内存。若为空，则不做任何事。
+
+### swap
+```c++
+void swap(handle& rhs);
+```
+
+交换两个handle的托管内容。
+
+ | 参数 | |
+ | ------ | ------ |
+ | `rhs` | `handle&&`，另一个handle对象的右值引用 |
