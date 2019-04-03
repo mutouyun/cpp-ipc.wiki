@@ -30,7 +30,7 @@ public:
  | [`handle`](#handle) | 构造函数 |
  | [`~handle`](#handle-1) | 析构函数 |
  | [`swap`](#swap) | 交换两个handle的内容 |
- | `operator=` | 赋值操作 |
+ | [`operator=`](#operator) | 赋值操作 |
  | `valid` | handle有效性判断 |
  | `size` | 获取handle持有的共享内存的大小 |
  | `name` | 获取handle持有的共享内存的名称 |
@@ -80,3 +80,9 @@ void swap(handle& rhs);
 ```c++
 handle& operator=(handle rhs);
 ```
+
+赋值操作。仅支持移动赋值。
+
+ | 参数 | |
+ | ------ | ------ |
+ | `rhs` | `handle`，另一个handle对象（[copy-and-swap惯用法](https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/Copy-and-swap)）。 |
