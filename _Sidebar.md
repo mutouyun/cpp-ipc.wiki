@@ -14,8 +14,8 @@
 * `ipc::circ::queue`
 * `ipc::route`
 * `ipc::channel`
-* `ipc::spin_lock`
-* `ipc::rw_lock`
+* [`ipc::spin_lock`](/mutouyun/cpp-ipc/wiki/ipc::spin_lock)
+* [`ipc::rw_lock`](/mutouyun/cpp-ipc/wiki/ipc::rw_lock)
 * [`ipc::shm::handle`](/mutouyun/cpp-ipc/wiki/ipc::shm::handle)
 * `ipc::tls::pointer`
 * `ipc::mem::pool_alloc`
