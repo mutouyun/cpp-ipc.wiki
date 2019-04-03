@@ -39,3 +39,10 @@ public:
  | `get` | 获取`handle`引用的共享内存指针 |
  | `attach` | 关联并托管一个共享内存id |
  | `detach` | 释放对共享内存id的管控 |
+
+### handle
+```c++
+handle();
+handle(char const * name, std::size_t size, unsigned mode = create | open);
+handle(handle&& rhs);
+```
