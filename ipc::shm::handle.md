@@ -28,7 +28,7 @@ public:
  | 成员 | |
  | ------ | ------ |
  | [`handle`](#handle) | 构造函数 |
- | `~handle` | 析构函数 |
+ | [`~handle`](#handle-1) | 析构函数 |
  | `swap` | 交换两个`handle`的内容 |
  | `operator=` | 赋值操作 |
  | `valid` | `handle`有效性判断 |
@@ -63,4 +63,4 @@ public:
 ~handle();
 ```
 
-析构函数。
+析构函数。在handle对象析构时，将自动回收其托管的共享内存。若为空，则不做任何事。
