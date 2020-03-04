@@ -1,0 +1,1 @@
+ * [全局常量定义](/mutouyun/cpp-ipc/wiki/全局常量定义)
