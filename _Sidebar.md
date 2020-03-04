@@ -2,7 +2,7 @@
 [Tutorial](Tutorial)  
  
 **namespaces**
-* `ipc`
+* [`ipc`](/mutouyun/cpp-ipc/wiki/namespace-ipc)
 * [`ipc::shm`](/mutouyun/cpp-ipc/wiki/namespace-ipc::shm)
 * `ipc::circ`
 * `ipc::tls`
