@@ -47,16 +47,31 @@ t2.join();
 ### ipc::channel
 
 ```c++
+using namespace std::literals;
+
+std::vector<char const*> const datas = {
+    "hello!",
+    "foo",
+    "bar",
+    "ISO/IEC",
+    "14882:2011",
+    "ISO/IEC 14882:2017 Information technology - Programming languages - C++",
+    "ISO/IEC 14882:2020",
+    "Modern C++ Design: Generic Programming and Design Patterns Applied"
+};
+
 // thread producer
-std::thread t1 {[&] {
-    ipc::channel cc { "my-ipc-channel" };
+std::thread t1{ [&] {
+    ipc::channel cc { "my-ipc-channel", ipc::sender | ipc::receiver };
     for (std::size_t i = 0; i < datas.size(); ++i) {
         // try sending data
         while (!cc.send(datas[i])) {
             // waiting for connection
             cc.wait_for_recv(2);
         }
+        std::this_thread::sleep_for(1s);
         // recv ack
+        std::printf("1 recving\n");
         auto dd = cc.recv();
         auto str = static_cast<char*>(dd.data());
         if (str == nullptr) {
@@ -68,23 +83,24 @@ std::thread t1 {[&] {
     }
     // quit
     cc.send(ipc::buff_t('\0'));
-}};
+} };
 
 // thread consumer
-std::thread t2 {[&] {
+std::thread t2{ [&] {
     ipc::channel cc { "my-ipc-channel" };
     while (1) {
-        auto dd = cc.recv();
+        std::printf("2 recving\n");
+        auto dd = cc.recv(); // cc would update to a receiver
         auto str = static_cast<char*>(dd.data());
         if (str == nullptr || str[0] == '\0') return;
-        std::printf("recv: %s\n", str);
+        std::printf("2 recv: %s\n", str);
         // try sending ack
         while (!cc.send(ipc::buff_t('a'))) {
             // waiting for connection
             cc.wait_for_recv(2);
         }
     }
-}};
+} };
 
 t1.join();
 t2.join();
