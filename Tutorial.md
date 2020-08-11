@@ -54,7 +54,7 @@ std::thread t1 {[&] {
         // try sending data
         while (!cc.send(datas[i])) {
             // waiting for connection
-            cc.wait_for_recv(1);
+            cc.wait_for_recv(2);
         }
         // recv ack
         auto dd = cc.recv();
@@ -81,7 +81,7 @@ std::thread t2 {[&] {
         // try sending ack
         while (!cc.send(ipc::buff_t('a'))) {
             // waiting for connection
-            cc.wait_for_recv(1);
+            cc.wait_for_recv(2);
         }
     }
 }};
