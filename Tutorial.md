@@ -67,7 +67,7 @@ std::thread t1{ [&] {
         // try sending data
         while (!cc.send(datas[i])) {
             // waiting for connection
-            cc.wait_for_recv(2);
+            cc.wait_for_recv(2); // 这里等待2个连接的原因是，thread producer的cc自身也是一个连接（ipc::receiver）
         }
         std::this_thread::sleep_for(1s);
         // recv ack
@@ -104,4 +104,14 @@ std::thread t2{ [&] {
 
 t1.join();
 t2.join();
+```
+
+### 自定义功能
+
+```c++
+// 定义一个多生产多消费的消息队列
+using msg_queue = chan<ipc::wr<relat::multi, relat::multi, trans::unicast /*单播，消费一个就少一个*/>>;
+
+// 定义一个点对点的通讯管道
+using msg_line = chan<ipc::wr<relat::single, relat::single, trans::unicast>>;
 ```
