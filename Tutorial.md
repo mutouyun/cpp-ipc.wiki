@@ -19,7 +19,7 @@ std::thread t1 {[&] {
     ipc::route cc { "my-ipc-route" };
     // waiting for connection
     while (cc.recv_count() == 0) {
-        std::this_thread::yield();
+        std::this_thread::yield(); // 这种等待写法仅作为demo
     }
     // sending datas
     for (std::size_t i = 0; i < datas.size(); ++i) {
