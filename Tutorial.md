@@ -115,7 +115,7 @@ using msg_queue = chan<ipc::wr<relat::multi, relat::multi, trans::unicast /*单�
 // 定义一个点对点的通讯管道
 using msg_line = chan<ipc::wr<relat::single, relat::single, trans::unicast>>;
 ```
-支持的组合模式（参考 [src/ipc.cpp](src/ipc.cpp)）：
+支持的组合模式（参考 [src/ipc.cpp](https://github.com/mutouyun/cpp-ipc/blob/master/src/ipc.cpp)）：
 ```c++
 template struct chan_impl<ipc::wr<relat::single, relat::single, trans::unicast  >>;
 template struct chan_impl<ipc::wr<relat::single, relat::multi , trans::unicast  >>;
