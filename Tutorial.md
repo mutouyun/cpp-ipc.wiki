@@ -114,6 +114,11 @@ using msg_queue = chan<relat::multi, relat::multi, trans::unicast /*单播，消
 
 // 定义一个点对点的通讯管道
 using msg_line = chan<relat::single, relat::single, trans::unicast>;
+
+/**
+ * 单播模式下如果因为进程crash导致未及时清理就退出，
+ * 会引起连接个数的异常（但不会影响新连接，因为单播不会限制receiver个数）
+*/
 ```
 支持的组合模式（参考 [src/ipc.cpp](https://github.com/mutouyun/cpp-ipc/blob/master/src/ipc.cpp)）：
 ```c++
