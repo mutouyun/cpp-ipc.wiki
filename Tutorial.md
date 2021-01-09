@@ -83,10 +83,10 @@ std::thread t1{ [&] {
 
 // thread consumer
 std::thread t2{ [&] {
-    ipc::channel cc { "my-ipc-channel" };
+    ipc::channel cc { "my-ipc-channel", ipc::sender | ipc::receiver };
     while (1) {
         std::printf("2 recving\n");
-        auto dd = cc.recv(); // cc would update to a receiver
+        auto dd = cc.recv();
         auto str = static_cast<char*>(dd.data());
         if (str == nullptr || str[0] == '\0') return;
         std::printf("2 recv: %s\n", str);
