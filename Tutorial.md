@@ -18,23 +18,19 @@ std::vector<char const *> const datas = {
 std::thread t1 {[&] {
     ipc::route cc { "my-ipc-route" };
     // waiting for connection
-    while (cc.recv_count() == 0) {
-        std::this_thread::yield(); // 这种等待写法仅作为demo
-    }
+    cc.wait_for_recv(1);
     // sending datas
-    for (std::size_t i = 0; i < datas.size(); ++i) {
-        cc.send(datas[i]);
-    }
+    for (auto str : datas) cc.send(str);
     // quit
     cc.send(ipc::buff_t('\0'));
 }};
 
 // thread consumer
 std::thread t2 {[&] {
-    ipc::route cc { "my-ipc-route" };
+    ipc::route cc { "my-ipc-route", ipc::receiver };
     while (1) {
-        ipc::buff_t dd = cc.recv();
-        auto str = static_cast<char*>(dd.data());
+        auto buf = cc.recv();
+        auto str = static_cast<char*>(buf.data());
         if (str == nullptr || str[0] == '\0') return;
         std::printf("recv: %s\n", str);
     }
