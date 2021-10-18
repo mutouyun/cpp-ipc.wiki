@@ -105,7 +105,7 @@ t2.join();
 ### 自定义功能
 
 ```c++
-// 定义一个多生产多消费的消息队列
+// 定义一个多生产多消费的消息队列（暂时不支持大于 large_msg_limit 的数据包，见 issues#46）
 using msg_queue = chan<relat::multi, relat::multi, trans::unicast /*单播，消费一个就少一个*/>;
 
 // 定义一个点对点的通讯管道
