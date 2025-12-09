@@ -10,35 +10,35 @@
 ---
 
 ### 📡 IPC通讯
-* [`ipc::buffer`](ipc::buffer)
-* [`ipc::route`](ipc::route)
-* [`ipc::channel`](ipc::channel)
+* [`ipc::buffer`](ipc%3A%3Abuffer)
+* [`ipc::route`](ipc%3A%3Aroute)
+* [`ipc::channel`](ipc%3A%3Achannel)
 
 ---
 
 ### 🔐 同步原语
 
 **进程间同步**
-* [`ipc::sync::mutex`](ipc::sync::mutex)
-* [`ipc::sync::semaphore`](ipc::sync::semaphore)
-* [`ipc::sync::condition`](ipc::sync::condition)
+* [`ipc::sync::mutex`](ipc%3A%3Async%3A%3Amutex)
+* [`ipc::sync::semaphore`](ipc%3A%3Async%3A%3Asemaphore)
+* [`ipc::sync::condition`](ipc%3A%3Async%3A%3Acondition)
 
 **线程内同步**
-* [`ipc::spin_lock`](ipc::spin_lock)
-* [`ipc::rw_lock`](ipc::rw_lock)
+* [`ipc::spin_lock`](ipc%3A%3Aspin_lock)
+* [`ipc::rw_lock`](ipc%3A%3Arw_lock)
 
 ---
 
 ### 💾 共享内存
-* [`ipc::shm::handle`](ipc::shm::handle)
-* [namespace ipc::shm](namespace-ipc::shm)
+* [`ipc::shm::handle`](ipc%3A%3Ashm%3A%3Ahandle)
+* [namespace ipc::shm](namespace-ipc%3A%3Ashm)
 
 ---
 
 ### 🏷️ 命名空间
 * [namespace ipc](namespace-ipc)
-* [namespace ipc::shm](namespace-ipc::shm)
-* [namespace ipc::sync](namespace-ipc::sync)
+* [namespace ipc::shm](namespace-ipc%3A%3Ashm)
+* [namespace ipc::sync](namespace-ipc%3A%3Async)
 
 ---
 
