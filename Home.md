@@ -5,9 +5,9 @@ Welcome to the cpp-ipc wiki!
 C++ IPC Library (cpp-ipc) is a high-performance inter-process communication library using shared memory on Linux/Windows/FreeBSD.  
 使用共享内存的跨平台（Linux/Windows/FreeBSD，x86/x64/ARM）高性能IPC通讯库。
 
-## Latest Release: v1.4.0
+## Latest Release: v1.4.1
 
-[**Release v1.4.0**](https://github.com/mutouyun/cpp-ipc/releases/tag/v1.4.0) includes:
+[**Release v1.4.1**](https://github.com/mutouyun/cpp-ipc/releases/tag/v1.4.1) includes:
 * ✅ Full FreeBSD platform support
 * 📦 Comprehensive unit test suite refactoring
 * 🔢 Windows shared memory reference counting
